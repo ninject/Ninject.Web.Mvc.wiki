@@ -1,0 +1,25 @@
+<pre><code>
+public class HomeController : Controller
+{
+    private readonly IWelcomeMessageService welcomeMessageService;
+ 
+    public HomeController(IWelcomeMessageService welcomeMessageService)
+    {
+        this.welcomeMessageService = welcomeMessageService;
+    }
+ 
+    public void Index()
+    {
+        ViewModel.Message = this.welcomeMessageService.TodaysWelcomeMessage;
+        return View();
+    }
+}
+ 
+public class WelcomeMessageServiceModule : NinjectModule
+{
+    public override void Load()
+    {
+        this.Bind<IWelcomeMessageService>().To<WelcomeMessageService>();
+    }
+}
+</code></pre>
