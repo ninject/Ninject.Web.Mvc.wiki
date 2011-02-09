@@ -1,1 +1,4 @@
-Welcome to the ninject.web.mvc wiki!
+Ninject.Web.Mvc provides base infrastructure for applications based on MVC. There are three different versions for the three MVC versions. For detailed documentation go to the appropriate page for the version you are using:
+* MVC 1.0: [[MVC1]]
+* MVC 2.0: [[MVC2]]
+* MVC 3.0: [[MVC3]]
