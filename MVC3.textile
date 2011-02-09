@@ -10,3 +10,4 @@ Table of content:
 # [[Filter Configurations]]
 # [[Injection of Filter Attributes]]
 # [[Injection of Validators]]
+# [[Unit of work pattern with NHibernate]]
