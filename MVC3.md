@@ -1,0 +1,1 @@
+Ninject.Web.Mvc3 provides a base infrastructure for MVC3 applications based on Ninject. The latest version of the MVC3 extension can be found on the [build server](http://teamcity.codebetter.com/viewType.html?buildTypeId=bt293&tab=buildTypeStatusDiv)
