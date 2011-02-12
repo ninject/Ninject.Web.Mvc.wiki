@@ -2,7 +2,7 @@ MVC3 introduced a completely new pattern to configure filters for controllers an
 
 First of all you have to create your filter class by implementing one of the filter interfaces e.g. IActionFilter. All the dependencies are added to the constructor. The following example of a logging filter has a logger as dependency and can be configured with the level that is used to log.
 
-<pre><code>
+```csharp
 public class LogFilter : IActionFilter
 {
     private readonly ILog log;
@@ -34,13 +34,13 @@ public class LogFilter : IActionFilter
         this.log.Logger.Log(typeof(LogFilter), this.logLevel, message, null);
     }
 }
-</code></pre>
+```
 
 To apply this filter to an action or controller we need to specify a binding. But unlike other bindings, filters require that BindFilter is used instead of the normal Bind. Additionally, the type of the filter you have to specify the filter scope and the filter order. More information about these two parameters can be found "Brad Wilsons Blog":http://bradwilson.typepad.com/blog/2010/07/service-location-pt4-filters.html.
 
 In the example below the LogFilter is applied to every action and configured with the log level info.
 
-<pre><code>
+```csharp
 public class LoggingModule : NinjectModule
 {
     public override void Load()
@@ -59,4 +59,4 @@ public class LoggingModule : NinjectModule
             filterContext.ActionDescriptor.ControllerDescriptor.ControllerType);
     }
 }
-</code></pre>
+```
