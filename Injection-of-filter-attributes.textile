@@ -1,6 +1,6 @@
 As already mentioned, the extension supports injection of filter attributes. But unlike as for the Ninject configured attributes it is restricted to property injection. That’s the reason why it is recommend not to use this feature. It is only there for backward compatibility. Here is an example of the log filter as filter attribute.
 
-<pre><code>
+```csharp
 public class LogFilterAttribute : ActionFilterAttribute
 {
     [Inject]
@@ -34,4 +34,4 @@ public class LogFilterAttribute : ActionFilterAttribute
         this.Log.Logger.Log(typeof(LogFilter), this.LogLevel, message, null);
     }
 }
-</code></pre>
+```
