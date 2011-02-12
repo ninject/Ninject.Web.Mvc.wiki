@@ -1,6 +1,6 @@
 Create a new MVC application and add references to Ninject and Ninject.Web.Mvc3. Then change the global.asax to derive from NinjectHttpApplication instead of HttpApplication and override CreateKernel to create a kernel and load all the modules that you need in your application. One way to load all modules is to tell Ninject to load all modules from your application assemblies. Here is an example of the global.asax.
 
-<pre><code>
+```csharp
 public class MvcApplication : NinjectHttpApplication
 {
    public static void RegisterGlobalFilters(GlobalFilterCollection filters)
@@ -39,4 +39,4 @@ public class MvcApplication : NinjectHttpApplication
        RegisterRoutes(RouteTable.Routes);
    }
 }
-</code></pre>
+```
