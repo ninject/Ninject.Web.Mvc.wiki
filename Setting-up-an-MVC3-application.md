@@ -1,6 +1,6 @@
 There are two ways to setup an MVC3 application. The first one in to use the binaries from the Github download. The second one to install the nuget package.
 
-# Using Binaries for Github
+# Using Binaries from Github
 Create a new MVC application and add references to Ninject and Ninject.Web.Mvc3 from the Github download. Then change the global.asax to derive from NinjectHttpApplication instead of HttpApplication and override CreateKernel to create a kernel and load all the modules that you need in your application. One way to load all modules is to tell Ninject to load all modules from your application assemblies. Here is an example of the global.asax.
 
 ```csharp
