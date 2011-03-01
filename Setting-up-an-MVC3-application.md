@@ -1,4 +1,7 @@
-Create a new MVC application and add references to Ninject and Ninject.Web.Mvc3. Then change the global.asax to derive from NinjectHttpApplication instead of HttpApplication and override CreateKernel to create a kernel and load all the modules that you need in your application. One way to load all modules is to tell Ninject to load all modules from your application assemblies. Here is an example of the global.asax.
+There are two ways to setup an MVC3 application. The first one in to use the binaries from the Github download. The second one to install the nuget package.
+
+# Using Binaries for Github
+Create a new MVC application and add references to Ninject and Ninject.Web.Mvc3 from the Github download. Then change the global.asax to derive from NinjectHttpApplication instead of HttpApplication and override CreateKernel to create a kernel and load all the modules that you need in your application. One way to load all modules is to tell Ninject to load all modules from your application assemblies. Here is an example of the global.asax.
 
 ```csharp
 public class MvcApplication : NinjectHttpApplication
@@ -40,3 +43,51 @@ public class MvcApplication : NinjectHttpApplication
    }
 }
 ```
+
+# NuGet Package
+After creating a new MVC3 application run Install-Package Ninject.MVC3 from the package manager console. This will download and install all required assemblies and add some source code to integrate it into the application. After the installation you will find the StartMVC3 class shown below in the AppStart folder.
+
+```csharp
+public static class NinjectMVC3 
+{
+    private static readonly Bootstrapper bootstrapper = new Bootstrapper();
+
+    /// <summary>
+    /// Starts the application
+    /// </summary>
+    public static void Start() 
+    {		{
+        DynamicModuleUtility.RegisterModule(typeof(OnePerRequestModule));
+        bootstrapper.Initialize(CreateKernel);
+    }
+	
+    /// <summary>
+    /// Stops the application.
+    /// </summary>
+    public static void Stop()
+    {			
+        bootstrapper.ShutDown();
+    }
+		
+    /// <summary>
+    /// Creates the kernel that will manage your application.
+    /// </summary>
+    /// <returns>The created kernel.</returns>
+    private static IKernel CreateKernel()
+    {
+        var kernel = new StandardKernel();
+        RegisterServices(kernel);
+        return kernel;
+    }
+
+    /// <summary>
+    /// Load your modules or register your services here!
+    /// </summary>
+    /// <param name="kernel">The kernel.</param>
+    private static void RegisterServices(IKernel kernel)
+    {
+    }		
+}
+```
+
+Modify the CreateKernel method to create the kernel as you need it in your application. For almost all application no change will be necessary here. Now load your modules or define bindings in RegisterServices method.
