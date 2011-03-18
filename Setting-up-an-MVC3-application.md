@@ -1,4 +1,4 @@
-There are two ways to setup an MVC3 application. The first one in to use the binaries from the Github download. The second one to install the nuget package.
+There are two ways to setup an MVC3 application. The first one in to use the binaries from the Github download. The second one to install the nuget package. Both ways are installing the **same assemblies**. The approach described in usign binaries from Github can also be used for the NuGet package.
 
 # Using Binaries from Github
 Create a new MVC application and add references to Ninject and Ninject.Web.Mvc3 from the Github download. Then change the global.asax to derive from NinjectHttpApplication instead of HttpApplication and override CreateKernel to create a kernel and load all the modules that you need in your application. One way to load all modules is to tell Ninject to load all modules from your application assemblies. Here is an example of the global.asax.
@@ -45,7 +45,7 @@ public class MvcApplication : NinjectHttpApplication
 ```
 
 # NuGet Package
-After creating a new MVC3 application run Install-Package Ninject.MVC3 from the package manager console. This will download and install all required assemblies and add some source code to integrate it into the application. After the installation you will find the StartMVC3 class shown below in the App_Start folder.
+After creating a new MVC3 application run Install-Package Ninject.MVC3 from the package manager console. Make sure that you are using NuGet 1.1 or higher. Using 1.0 will result in missing references. This will download and install all required assemblies and add some source code to integrate it into the application. After the installation you will find the StartMVC3 class shown below in the App_Start folder.
 
 ```csharp
 public static class NinjectMVC3 
@@ -91,3 +91,6 @@ public static class NinjectMVC3
 ```
 
 Modify the CreateKernel method to create the kernel as you need it in your application. For almost all application no change will be necessary here. Now load your modules or define bindings in RegisterServices method.
+
+# What's the difference between these approches?
+Both approaches exactly do the same. They hook Ninject into MVC applications. The only difference is that they use a different approch to do this. The reason for using different approchaches is that the NuGet package can provide out of the box integration by adding one file. Otherwise it would require complicated modifications of the global.asax
