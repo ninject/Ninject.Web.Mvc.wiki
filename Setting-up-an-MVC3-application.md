@@ -1,4 +1,4 @@
-There are two ways to setup an MVC3 application. The first one in to use the binaries from the Github download. The second one to install the nuget package. Both ways are installing the **same assemblies**. The approach described in usign binaries from Github can also be used for the NuGet package.
+There are two ways to setup an MVC3 application. The first one in to use the binaries from the Github download. The second one to install the nuget package. Both ways are installing the **same assemblies**. The approach described in using binaries from Github can also be used for the NuGet package.
 
 # Using Binaries from Github
 Create a new MVC application and add references to Ninject and Ninject.Web.Mvc3 from the Github download. Then change the global.asax to derive from NinjectHttpApplication instead of HttpApplication and override CreateKernel to create a kernel and load all the modules that you need in your application. One way to load all modules is to tell Ninject to load all modules from your application assemblies. Here is an example of the global.asax.
@@ -95,4 +95,4 @@ Modify the CreateKernel method to create the kernel as you need it in your appli
 # What's the difference between these approches?
 Both approaches exactly do the same. They hook Ninject into MVC applications. The only difference is that they use a different approch to do this. The reason for using different approchaches is that the NuGet package can provide out of the box integration by adding one file. Otherwise it would require complicated modifications of the global.asax
 
-NOTE: If you decide to go with the first approach if using the NuGet package (for which there is no reason) you you have to delete the App_Start folder and remove the references to WebActivator and Microsoft.Web.Infrastructure.
+NOTE: If you decide to go with the first approach if using the NuGet package (for which there is no reason) you have to delete the App_Start folder and remove the references to WebActivator and Microsoft.Web.Infrastructure.
