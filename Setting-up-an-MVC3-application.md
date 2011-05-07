@@ -58,6 +58,7 @@ public static class NinjectMVC3
     public static void Start() 
     {
         DynamicModuleUtility.RegisterModule(typeof(OnePerRequestModule));
+        DynamicModuleUtility.RegisterModule(typeof(HttpApplicationInitializationModule));
         bootstrapper.Initialize(CreateKernel);
     }
 	
