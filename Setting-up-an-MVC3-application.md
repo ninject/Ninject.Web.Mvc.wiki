@@ -93,6 +93,11 @@ public static class NinjectMVC3
 
 Modify the CreateKernel method to create the kernel as you need it in your application. For almost all application no change will be necessary here. Now load your modules or define bindings in RegisterServices method.
 
+NOTE: If you're using VB.NET to develop an MVC3 application then there are few additional steps to make everything work as expected:
+
+* In App_Start: rename NinjectMVC3.cs to NinjectMVC3.vb
+* Replace contents of NinjectMVC3.vb with contents provided in this gist: https://gist.github.com/923618
+
 # What's the difference between these approches?
 Both approaches exactly do the same. They hook Ninject into MVC applications. The only difference is that they use a different approch to do this. The reason for using different approchaches is that the NuGet package can provide out of the box integration by adding one file. Otherwise it would require complicated modifications of the global.asax
 
