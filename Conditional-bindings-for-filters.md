@@ -22,3 +22,8 @@ this.BindFilter(FilterScope.Action, 0)
                 actionDescriptor.ActionName == "Index")
      .WithConstructorArgument("logLevel", Level.Info);
 ```
+
+Further Information on this topic:
+
+* [[Dependency Injection for filters]]
+* [[Filter Configurations]]
