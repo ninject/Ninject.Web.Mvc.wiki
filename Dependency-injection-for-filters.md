@@ -62,5 +62,6 @@ public class LoggingModule : NinjectModule
 ```
 
 Further Information on this topic:
+
 * [[Conditional bindings for filters]]
 * [[Filter Configurations]]
