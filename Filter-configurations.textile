@@ -25,3 +25,8 @@ this.BindFilter<LogFilter>(FilterScope.Action, 0)
           (context, controllerContext, actionDescriptor) =>
                actionDescriptor.ActionName == "Index" ? Level.Info : Level.Warn);
 ```
+
+Further Information on this topic:
+
+* [[Dependency Injection for filters]]
+* [[Conditional bindings for filters]]
