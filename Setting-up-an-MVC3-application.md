@@ -45,7 +45,7 @@ public class MvcApplication : NinjectHttpApplication
 ```
 
 # NuGet Package
-After creating a new MVC3 application run Install-Package Ninject.MVC3 from the package manager console. Make sure that you are using NuGet 1.1 or higher. Using 1.0 will result in missing references. This will download and install all required assemblies and add some source code to integrate it into the application. After the installation you will find the StartMVC3 class shown below in the App_Start folder.
+After creating a new MVC3 application run Install-Package Ninject.MVC3 from the package manager console. Make sure that you are using NuGet 1.4 or higher. Using 1.0 will result in missing references. This will download and install all required assemblies and add some source code to integrate it into the application. After the installation you will find the StartMVC3 class shown below in the App_Start folder.
 
 ```csharp
 public static class NinjectMVC3 
