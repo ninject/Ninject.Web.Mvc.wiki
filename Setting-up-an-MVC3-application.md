@@ -3,7 +3,7 @@ There are two ways to setup an MVC3 application. The first one in to use the bin
 # Using Binaries from Github
 Create a new MVC application and add references to Ninject and Ninject.Web.Mvc3 from the Github download. Then change the global.asax to derive from NinjectHttpApplication instead of HttpApplication and override CreateKernel to create a kernel and load all the modules that you need in your application. One way to load all modules is to tell Ninject to load all modules from your application assemblies. Here is an example of the global.asax.
 
-```csharp
+<pre class="syntax brush-csharp">
 public class MvcApplication : NinjectHttpApplication
 {
    public static void RegisterGlobalFilters(GlobalFilterCollection filters)
@@ -42,12 +42,12 @@ public class MvcApplication : NinjectHttpApplication
        RegisterRoutes(RouteTable.Routes);
    }
 }
-```
+</pre>
 
 # NuGet Package
 After creating a new MVC3 application run Install-Package Ninject.MVC3 from the package manager console. Make sure that you are using NuGet 1.4 or higher. Using 1.0 will result in missing references. This will download and install all required assemblies and add some source code to integrate it into the application. After the installation you will find the StartMVC3 class shown below in the App_Start folder.
 
-```csharp
+<pre class="syntax brush-csharp">
 public static class NinjectMVC3 
 {
     private static readonly Bootstrapper bootstrapper = new Bootstrapper();
@@ -89,7 +89,7 @@ public static class NinjectMVC3
     {
     }		
 }
-```
+</pre>
 
 Modify the CreateKernel method to create the kernel as you need it in your application. For almost all application no change will be necessary here. Now load your modules or define bindings in RegisterServices method.
 

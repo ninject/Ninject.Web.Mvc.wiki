@@ -1,6 +1,6 @@
 Usually, a filter is applied to a few actions. With the MVC3 extension for Ninject this is done by adding a condition to the filter binding. The available overloads of “When” are a bit different than for other Ninject bindings. Blow you find examples of the available When overloads.
 
-```csharp
+<pre class="syntax brush-csharp">
 // LogFilter is applied to controllers that have the LogAttribute
 this.BindFilter<LogFilter>(FilterScope.Controller, 0)
      .WhenControllerHas<LogAttribute>()
@@ -21,7 +21,7 @@ this.BindFilter(FilterScope.Action, 0)
      .When((controllerContext,  actionDescriptor) =>
                 actionDescriptor.ActionName == "Index")
      .WithConstructorArgument("logLevel", Level.Info);
-```
+</pre>
 
 Further Information on this topic:
 

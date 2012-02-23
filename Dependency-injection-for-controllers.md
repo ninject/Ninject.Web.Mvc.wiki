@@ -2,7 +2,7 @@ In the previous step we already prepared anything that is necessary for controll
 
 Here is an example of a controller that has the welcome message service as dependency.
 
-```csharp
+<pre class="syntax brush-csharp">
 public class HomeController : Controller
 {
     private readonly IWelcomeMessageService welcomeMessageService;
@@ -26,4 +26,4 @@ public class WelcomeMessageServiceModule : NinjectModule
         this.Bind<IWelcomeMessageService>().To<WelcomeMessageService>();
     }
 }
-```
+</pre>
