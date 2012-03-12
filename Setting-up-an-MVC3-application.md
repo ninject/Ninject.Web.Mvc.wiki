@@ -107,3 +107,5 @@ NOTE: If you decide to go with the first approach if using the NuGet package (fo
 Since Ninject.MVC3 3.0, the extension depends on Ninject.Web.Common. Due to this change the App_Start file was renamed from NinjectMVC3.cs to NinjectWebCommon.cs. You have to merge all your setup code to this new file and delete Ninject.MVC3.cs afterwards.
 
 A second change is that InRequestScope has been removed from Ninject core. This scope is now provided by an extension method in the Ninject.Web.Common extension. It requires that you add <code class="syntax brush-csharp">using Ninject.Web.Common</code> wherever you want to use InRequestScope.
+
+NinjectHttpApplication has been moved to the namespace Ninject.Web.Common.
