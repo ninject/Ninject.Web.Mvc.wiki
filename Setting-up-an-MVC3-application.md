@@ -1,7 +1,7 @@
 There are two ways to setup an MVC3 application. The first one in to use the binaries from the Github download. The second one to install the nuget package. Both ways are installing the **same assemblies**. The approach described in using binaries from Github can also be used for the NuGet package.
 
 # Using Binaries from Github
-Create a new MVC application and add references to Ninject and Ninject.Web.Mvc3 from the Github download. Then change the global.asax to derive from NinjectHttpApplication instead of HttpApplication and override CreateKernel to create a kernel and load all the modules that you need in your application. One way to load all modules is to tell Ninject to load all modules from your application assemblies. Here is an example of the global.asax.
+Create a new MVC application and add references to Ninject, Ninject.Web.Common and Ninject.Web.Mvc3 from the Github download. Then change the global.asax to derive from NinjectHttpApplication instead of HttpApplication and override CreateKernel to create a kernel and load all modules that you need in your application. One way to load all modules is to tell Ninject to load all modules from your application assemblies. Here is an example of the global.asax.
 
 <pre class="syntax brush-csharp">
 public class MvcApplication : NinjectHttpApplication
@@ -45,10 +45,10 @@ public class MvcApplication : NinjectHttpApplication
 </pre>
 
 # NuGet Package
-After creating a new MVC3 application run Install-Package Ninject.MVC3 from the package manager console. Make sure that you are using NuGet 1.4 or higher. Using 1.0 will result in missing references. This will download and install all required assemblies and add some source code to integrate it into the application. After the installation you will find the StartMVC3 class shown below in the App_Start folder.
+After creating a new MVC3 application run Install-Package Ninject.MVC3 from the package manager console. Make sure that you are using NuGet 1.6 or higher. Using an older version will result in missing references. This will download and install all required assemblies and add some source code to integrate it into the application. After the installation you will find the NinjectWebCommon class shown below in the App_Start folder.
 
 <pre class="syntax brush-csharp">
-public static class NinjectMVC3 
+public static class NinjectWebCommon
 {
     private static readonly Bootstrapper bootstrapper = new Bootstrapper();
 
@@ -102,3 +102,8 @@ NOTE: If you're using VB.NET to develop an MVC3 application then there are few a
 Both approaches exactly do the same. They hook Ninject into MVC applications. The only difference is that they use a different approch to do this. The reason for using different approchaches is that the NuGet package can provide out of the box integration by adding one file. Otherwise it would require complicated modifications of the global.asax
 
 NOTE: If you decide to go with the first approach if using the NuGet package (for which there is no reason) you have to delete the App_Start folder and remove the references to WebActivator and Microsoft.Web.Infrastructure.
+
+# Upgrading from 2.2 to 3.0
+Since Ninject.MVC3 3.0, the extension depends on Ninject.Web.Common. Due to this change the App_Start file was renamed from NinjectMVC3.cs to NinjectWebCommon.cs. You have to merge all your setup code to this new file and delete Ninject.MVC3.cs afterwards.
+
+A second change is that InRequestScope has been removed from Ninject core. This scope is now provided by an extension method in the Ninject.Web.Common extension. It requires that you add <code class="syntax brush-csharp">using Ninject.Web.Common</code> wherever you want to use InRequestScope.
