@@ -58,7 +58,7 @@ public static class NinjectWebCommon
     public static void Start() 
     {
         DynamicModuleUtility.RegisterModule(typeof(OnePerRequestModule));
-        DynamicModuleUtility.RegisterModule(typeof(HttpApplicationInitializationModule));
+        DynamicModuleUtility.RegisterModule(typeof(NinjectHttpModule));
         bootstrapper.Initialize(CreateKernel);
     }
 	
