@@ -108,4 +108,4 @@ Since Ninject.MVC3 3.0, the extension depends on Ninject.Web.Common. Due to this
 
 A second change is that InRequestScope has been removed from Ninject core. This scope is now provided by an extension method in the Ninject.Web.Common extension. It requires that you add <code class="syntax brush-csharp">using Ninject.Web.Common</code> wherever you want to use InRequestScope.
 
-NinjectHttpApplication has been moved to the namespace Ninject.Web.Common.
+NinjectHttpApplication has been moved to the namespace Ninject.Web.Common. You have to adjust your usings.
