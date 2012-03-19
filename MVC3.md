@@ -2,7 +2,7 @@
 Ninject.Web.Mvc3 provides a base infrastructure for MVC3 applications based on Ninject. 
 
 ## Binaries
-* Current release: [https://github.com/downloads/ninject/ninject.web.mvc/Ninject.Web.Mvc3-2.1.0.39-RC2-release-net-4.0.zip](https://github.com/downloads/ninject/ninject.web.mvc/Ninject.Web.Mvc3-2.1.0.39-RC2-release-net-4.0.zip)
+* Current release: [http://code.google.com/p/ninject2/downloads/list?q=Ninject.Web.MVC3](http://code.google.com/p/ninject2/downloads/list?q=Ninject.Web.MVC3)
 * Latest build: [http://teamcity.codebetter.com/viewLog.html?buildTypeId=bt293&buildId=lastSuccessful&tab=artifact](http://teamcity.codebetter.com/viewLog.html?buildTypeId=bt293&buildId=lastSuccessful&tab=artifact)
 
 ## Sample Application
