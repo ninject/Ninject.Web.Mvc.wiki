@@ -3,7 +3,7 @@ Ninject.Web.Mvc3 provides a base infrastructure for MVC3 applications based on N
 
 ## Binaries
 * Current release: [http://code.google.com/p/ninject2/downloads/list?q=Ninject.Web.MVC3](http://code.google.com/p/ninject2/downloads/list?q=Ninject.Web.MVC3)
-* Latest build: [http://teamcity.codebetter.com/viewLog.html?buildTypeId=bt293&buildId=lastSuccessful&tab=artifact](http://teamcity.codebetter.com/viewLog.html?buildTypeId=bt293&buildId=lastSuccessful&tab=artifact)
+* Latest build: [http://teamcity.codebetter.com/viewLog.html?buildTypeId=bt293&buildId=lastSuccessful&tab=artifacts](http://teamcity.codebetter.com/viewLog.html?buildTypeId=bt293&buildId=lastSuccessful&tab=artifacts)
 
 ## Sample Application
 The source code comes with a sample application that demonstrates most of the features of the MVC3 extension. It can be found [here](https://github.com/ninject/ninject.web.mvc/zipball/master) or download it with a git client.
