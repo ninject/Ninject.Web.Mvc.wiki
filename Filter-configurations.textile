@@ -1,7 +1,7 @@
 In the previous examples you have already seen that a filter can be configured by adding one or more With statements to the binding configuration. But some times it is necessary to have different configurations for different actions. In this case it’s possible to get the configuration value from an attribute of the action or controller. The next example shows all new With overloads that come with the MVC3 extension.
 
 <pre class="syntax brush-csharp">
-``text
+```text
 [Log(LogLevel = Level.Debug)]
 void Index() {}
  
