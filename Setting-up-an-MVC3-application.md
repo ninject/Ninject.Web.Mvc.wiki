@@ -48,6 +48,7 @@ public class MvcApplication : NinjectHttpApplication
 After creating a new MVC3 application run Install-Package Ninject.MVC3 from the package manager console. Make sure that you are using NuGet 1.6 or higher. Using an older version will result in missing references. This will download and install all required assemblies and add some source code to integrate it into the application. After the installation you will find the NinjectWebCommon class shown below in the App_Start folder.
 
 <pre class="syntax brush-csharp">
+```text
 public static class NinjectWebCommon
 {
     private static readonly Bootstrapper bootstrapper = new Bootstrapper();
@@ -89,6 +90,7 @@ public static class NinjectWebCommon
     {
     }		
 }
+```
 </pre>
 
 Modify the CreateKernel method to create the kernel as you need it in your application. For almost all application no change will be necessary here. Now load your modules or define bindings in RegisterServices method.
