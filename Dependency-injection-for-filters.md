@@ -41,7 +41,7 @@ To apply this filter to an action or controller we need to specify a binding. Bu
 In the example below the LogFilter is applied to every action and configured with the log level info.
 
 <pre class="syntax brush-csharp">
-´´´text
+```text
 public class LoggingModule : NinjectModule
 {
     public override void Load()
@@ -60,7 +60,7 @@ public class LoggingModule : NinjectModule
             filterContext.ActionDescriptor.ControllerDescriptor.ControllerType);
     }
 }
-´´´
+```
 </pre>
 
 Further Information on this topic:
