@@ -93,7 +93,7 @@ public static class NinjectWebCommon
 ```
 </pre>
 
-Modify the CreateKernel method to create the kernel as you need it in your application. For almost all application no change will be necessary here. Now load your modules or define bindings in RegisterServices method.
+Modify the CreateKernel method to create the kernel as you need it in your application. For almost all applications no change will be necessary here. Now load your modules or define bindings in RegisterServices method.
 
 NOTE: If you're using VB.NET to develop an MVC3 application then there are few additional steps to make everything work as expected:
 
