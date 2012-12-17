@@ -29,8 +29,17 @@ public class MvcApplication : NinjectHttpApplication
    protected override IKernel CreateKernel()
    {
        var kernel = new StandardKernel();
-       kernel.Load(Assembly.GetExecutingAssembly());
+       RegisterServices(kernel);
        return kernel;
+   }
+
+   /// <summary>
+   /// Load your modules or register your services here!
+   /// </summary>
+   /// <param name="kernel">The kernel.</param>
+   private void RegisterServices(IKernel kernel)
+   {
+       // e.g. kernel.Load(Assembly.GetExecutingAssembly());
    }
  
    protected override void OnApplicationStarted()
@@ -88,6 +97,7 @@ public static class NinjectWebCommon
     /// <param name="kernel">The kernel.</param>
     private static void RegisterServices(IKernel kernel)
     {
+        // e.g. kernel.Load(Assembly.GetExecutingAssembly());
     }		
 }
 ```
