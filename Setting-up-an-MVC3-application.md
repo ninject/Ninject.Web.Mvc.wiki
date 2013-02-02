@@ -112,7 +112,7 @@ NOTE: If you're using VB.NET to develop an MVC3 application then there are few a
 * In App_Start: rename NinjectMVC3.cs to NinjectMVC3.vb
 * Replace contents of NinjectMVC3.vb with contents provided in this gist: https://gist.github.com/923618
 
-# What's the difference between these approches?
+# What's the difference between these approaches?
 Both approaches exactly do the same. They hook Ninject into MVC applications. The only difference is that they use a different approach to do this. The reason for using different approaches is that the NuGet package can provide out of the box integration by adding one file. Otherwise it would require complicated modifications of the global.asax.
 
 NOTE: If you decide to go with the first approach if using the NuGet package (for which there is no reason) you have to delete the App_Start folder and remove the references to WebActivator and Microsoft.Web.Infrastructure.
