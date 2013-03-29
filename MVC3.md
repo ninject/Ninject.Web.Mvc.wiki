@@ -22,4 +22,4 @@ The source code comes with a sample application that demonstrates most of the fe
 
 Ninject.MVC3 also supports MVC 4 RTM (and RC) also as none of the ASP.NET MVC interfaces have changed significantly
 
-Note that ASP.NET Web Api (which ships with MVC 4 but is actually on a parallel stack actually) interacts with dependency injection containers using a different interface hence requires additional work. This support is not yet in the production `Ninject.MVC3` package at the present time. Here is a [blog post showing one way of achieving integration in MVC 4 RTM](http://www.strathweb.com/2012/05/using-ninject-with-the-latest-asp-net-web-api-source/)
+Note that ASP.NET Web Api (which ships with MVC 4 but is actually on a parallel stack) interacts with dependency injection containers using a different interface hence requires additional work. This support is not yet in the production `Ninject.MVC3` package at the present time. Here is a [blog post showing one way of achieving integration in MVC 4 RTM](http://www.strathweb.com/2012/05/using-ninject-with-the-latest-asp-net-web-api-source/)
