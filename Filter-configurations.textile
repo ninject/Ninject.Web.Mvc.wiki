@@ -13,7 +13,7 @@ this.BindFilter<LogFilter>(FilterScope.Controller, 0)
 // For property injection WithPropertyValueFromControllerAttribute instead
  
 this.BindFilter<LogFilter>(FilterScope.Action, 0)
-     .WhenActionHas<LogAttribute>()
+     .WhenActionMethodHas<LogAttribute>()
      .WithConstructorArgumentFromActionAttribute<LogAttribute>(
           "logLevel",
           attribute => attribute.LogLevel);
