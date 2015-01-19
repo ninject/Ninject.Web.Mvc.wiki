@@ -3,18 +3,18 @@ Usually, a filter is applied to a few actions. With the MVC3 extension for Ninje
 <pre class="syntax brush-csharp">
 ```text
 // LogFilter is applied to controllers that have the LogAttribute
-this.BindFilter<LogFilter>(FilterScope.Controller, 0)
-     .WhenControllerHas<LogAttribute>()
+this.BindFilter&lt;LogFilter>(FilterScope.Controller, 0)
+     .WhenControllerHas&lt;LogAttribute>()
      .WithConstructorArgument("logLevel", Level.Info);
  
 // LogFilter is applied to actions that have the LogAttribute
-this.BindFilter<LogFilter>(FilterScope.Action, 0)
-     .WhenActionHas<LogAttribute>()
+this.BindFilter&lt;LogFilter>(FilterScope.Action, 0)
+     .WhenActionHas&lt;LogAttribute>()
      .WithConstructorArgument("logLevel", Level.Info);
  
 // LogFilter is applied to all actions of the HomeController
-this.BindFilter<LogFilter>(FilterScope.Action, 0)
-     .WhenControllerTypeIs<HomeController>()
+this.BindFilter&lt;LogFilter>(FilterScope.Action, 0)
+     .WhenControllerTypeIs&lt;HomeController>()
      .WithConstructorArgument("logLevel", Level.Info);
  
 // LogFilter is applied to all Index actions
