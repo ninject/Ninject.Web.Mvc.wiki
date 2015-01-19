@@ -46,15 +46,15 @@ public class LoggingModule : NinjectModule
 {
     public override void Load()
     {
-        this.Bind<ILog>().ToMethod(GetLogger);
-        this.BindFilter<LogFilter>(FilterScope.Controller, 0)
+        this.Bind&lt;ILog&gt;().ToMethod(GetLogger);
+        this.BindFilter&lt;LogFilter&gt;(FilterScope.Controller, 0)
             .WithConstructorArgument("logLevel", Level.Info);
     }
  
     private static ILog GetLogger(IContext ctx)
     {
         var filterContext = ctx.Request.ParentRequest.Parameters
-                      .OfType<FilterContextParameter>().SingleOrDefault();
+                      .OfType&lt;FilterContextParameter&gt;().SingleOrDefault();
         return LogManager.GetLogger(filterContext == null ?
             ctx.Request.Target.Member.DeclaringType :
             filterContext.ActionDescriptor.ControllerDescriptor.ControllerType);
