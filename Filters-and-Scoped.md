@@ -7,8 +7,7 @@ The MVC framework itsself caches filters. Therefore the filter is not allowed to
 
 If you need a dependency in another scope e.g. InRequestScope that you must not reference it directly. In this case you must inject a Factory (e.g. with the Factory extension) and create the object during the evaluation of the filter.
 
-<pre class="syntax brush-csharp">
-```text
+```C#
 public interface IMyObjectInRequestScopeFactroy
 {
     IMyObjectInRequestScope CreateMyObjectInRequestScope();
@@ -28,4 +27,3 @@ public class MyFilter : IActionFilter
     }
 }
 ```
-</pre>
