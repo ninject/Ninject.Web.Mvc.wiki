@@ -3,57 +3,53 @@ There are two ways to setup an MVC3 application. The first one in to use the bin
 # Using Binaries from Github
 Create a new MVC application and add references to Ninject, Ninject.Web.Common and Ninject.Web.Mvc3 from the Github download. Then change the global.asax to derive from NinjectHttpApplication instead of HttpApplication and override CreateKernel to create a kernel and load all modules that you need in your application. One way to load all modules is to tell Ninject to load all modules from your application assemblies. Here is an example of the global.asax.
 
-<pre class="syntax brush-csharp">
-```text
-public class MvcApplication : NinjectHttpApplication
-{
-   public static void RegisterGlobalFilters(GlobalFilterCollection filters)
-   {
-       filters.Add(new HandleErrorAttribute());
-   }
- 
-   public static void RegisterRoutes(RouteCollection routes)
-   {
-       routes.IgnoreRoute("{resource}.axd/{*pathInfo}");
- 
-       routes.MapRoute(
-           "Default", // Route name
-           "{controller}/{action}/{id}", // URL with parameters
-           new
-           {
-               controller = "Home",
-               action = "Index",
-               id = UrlParameter.Optional
-           });
-   }
- 
-   protected override IKernel CreateKernel()
-   {
-       var kernel = new StandardKernel();
-       RegisterServices(kernel);
-       return kernel;
-   }
+    public class MvcApplication : NinjectHttpApplication
+    {
+       public static void RegisterGlobalFilters(GlobalFilterCollection filters)
+       {
+           filters.Add(new HandleErrorAttribute());
+       }
+     
+       public static void RegisterRoutes(RouteCollection routes)
+       {
+           routes.IgnoreRoute("{resource}.axd/{*pathInfo}");
+     
+           routes.MapRoute(
+               "Default", // Route name
+               "{controller}/{action}/{id}", // URL with parameters
+               new
+               {
+                   controller = "Home",
+                   action = "Index",
+                   id = UrlParameter.Optional
+               });
+       }
+     
+       protected override IKernel CreateKernel()
+       {
+           var kernel = new StandardKernel();
+           RegisterServices(kernel);
+           return kernel;
+       }
 
-   /// <summary>
-   /// Load your modules or register your services here!
-   /// </summary>
-   /// <param name="kernel">The kernel.</param>
-   private void RegisterServices(IKernel kernel)
-   {
-       // e.g. kernel.Load(Assembly.GetExecutingAssembly());
-   }
- 
-   protected override void OnApplicationStarted()
-   {
-       base.OnApplicationStarted();
- 
-       AreaRegistration.RegisterAllAreas();
-       RegisterGlobalFilters(GlobalFilters.Filters);
-       RegisterRoutes(RouteTable.Routes);
-   }
-}
-```
-</pre>
+       /// <summary>
+       /// Load your modules or register your services here!
+       /// </summary>
+       /// <param name="kernel">The kernel.</param>
+       private void RegisterServices(IKernel kernel)
+       {
+           // e.g. kernel.Load(Assembly.GetExecutingAssembly());
+       }
+     
+       protected override void OnApplicationStarted()
+       {
+           base.OnApplicationStarted();
+     
+           AreaRegistration.RegisterAllAreas();
+           RegisterGlobalFilters(GlobalFilters.Filters);
+           RegisterRoutes(RouteTable.Routes);
+       }
+    }
 
 # NuGet Package
 After creating a new MVC3 application run Install-Package Ninject.MVC3 from the package manager console. Make sure that you are using NuGet 1.6 or higher. Using an older version will result in missing references. This will download and install all required assemblies and add some source code to integrate it into the application. After the installation you will find the NinjectWebCommon class shown below in the App_Start folder.
