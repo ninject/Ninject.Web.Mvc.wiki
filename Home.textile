@@ -3,4 +3,4 @@ Ninject.Web.Mvc provides base infrastructure for applications based on MVC. Ther
 * MVC 2.0: [[MVC2]]
 * MVC 3.0: [[MVC3]] (Works against MVC 4 and 5 too - the MVC aspects of DI Container integration have remained stable)
 
-All these extensions depend on "Ninject.Web.Common":https://github.com/ninject/Ninject.Web.Common/wiki. Please have a look at that documentation too..
+All these extensions depend on "Ninject.Web.Common":https://github.com/ninject/Ninject.Web.Common/wiki. Please have a look at that documentation too.
